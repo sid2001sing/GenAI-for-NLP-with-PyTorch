@@ -1,0 +1,81 @@
+Types of Gradient Descent
+Estimated Time: 5 minutes
+
+Overview
+Gradient descent is a fundamental optimization algorithm used in machine learning and deep learning. It minimizes a loss function by iteratively updating model parameters so that prediction error decreases over time. Algorithms such as linear regression, logistic regression, and neural networks rely on gradient descent to learn model parameters.
+
+In this reading, you will learn how gradients guide parameter updates, discuss the role of the learning rate in optimization, and compare three common variants of gradient descent: Batch Gradient Descent, Stochastic Gradient Descent, and Mini-Batch Gradient Descent.
+
+Gradients and parameter updates
+During model training, a loss function measures how well predictions match the target values. The goal of optimization is to find parameter values that minimize this loss.
+
+The gradient of the loss function indicates how the loss changes with respect to each parameter. In geometric terms, the gradient points in the direction of the steepest increase on the loss surface. To reduce the loss, parameters are updated in the opposite direction of the gradient.
+
+The general update rule for gradient descent is:
+
+parameter_new = parameter_old − learning_rate × gradient
+
+This process is repeated across many iterations until the loss reaches a minimum or stops improving significantly. As training progresses, the model gradually moves toward the lowest point on the loss surface.
+
+Role of the learning rate
+The learning rate controls the size of each parameter update. It determines how quickly the optimization algorithm moves across the loss surface. If the learning rate is too large, parameter updates might overshoot the optimal solution. This can cause unstable training or prevent convergence.
+
+If the learning rate is too low, the algorithm moves very slowly and might require many iterations to reach the minimum. Training becomes inefficient and computationally expensive.
+
+A well-chosen learning rate allows the model to converge efficiently while maintaining stable parameter updates. Selecting an appropriate learning rate is therefore an important part of training machine learning models.
+
+Batch gradient descent
+Batch Gradient Descent computes gradients using the entire training dataset before updating the model parameters. During each iteration, the algorithm processes all training samples, computes the average loss across the dataset, and updates the model parameters using the computed gradient. After this computation, the parameters are updated once.
+
+Because the full dataset is used, the gradient estimate is accurate and stable. As a result, the optimization path typically follows a smooth trajectory toward the minimum of the loss function. However, batch gradient descent has limitations. When datasets are very large, computing gradients across the entire dataset can become computationally expensive and slow. Each parameter update requires processing every training example.
+
+This approach is therefore less practical for very large datasets or deep learning applications.
+
+Stochastic gradient descent
+Title: ImageStochastic Gradient Descent (SGD) updates model parameters using a single training example at a time. Instead of computing gradients across the entire dataset, SGD calculates the gradient using one sample and immediately updates the parameters. The next sample then produces another update.
+
+Because updates occur frequently, SGD can begin improving model parameters very quickly. This makes the algorithm suitable for large datasets where computing gradients over the entire dataset would be inefficient. However, because each update is based on only one sample, the gradient estimate can be noisy. This causes the optimization path to fluctuate, resulting in a zigzag trajectory across the loss surface.
+
+Although this noise can make convergence less stable, it sometimes helps the algorithm escape shallow local minima and explore the parameter space more effectively.
+
+Mini-batch gradient descent
+Title: ImageMini-Batch Gradient Descent combines the advantages of batch gradient descent and stochastic gradient descent. Instead of processing the entire dataset or a single sample, the algorithm computes gradients using a small subset of samples, called a mini-batch.
+
+A mini-batch typically contains several training examples, such as 16, 32, or 128 samples. The model processes the mini-batch, computes the average gradient for those samples, and updates the parameters.
+
+This approach provides several advantages:
+
+It reduces the noise seen in stochastic gradient descent.
+
+It is more computationally efficient than batch gradient descent.
+
+It enables efficient parallel computation on GPUs.
+
+Because of these benefits, mini-batch gradient descent is the most widely used optimization method in modern deep learning systems.
+
+Relationship between epochs and iterations
+Two important terms used during gradient descent training are epochs and iterations.
+
+An epoch represents one complete pass through the entire training dataset.
+
+An iteration represents a single parameter update step.
+
+The number of iterations required to complete one epoch depends on the batch size. For example, if a dataset contains 1,000 samples and the batch size is 100, each epoch consists of 10 iterations.
+
+Understanding this relationship helps track training progress and analyze model performance during optimization.
+
+Summary
+In this reading, you learned that:
+
+Gradient descent minimizes the loss function by updating model parameters in the direction opposite to the gradient.
+
+The learning rate controls the size of these updates and influences convergence speed and stability.
+
+Batch gradient descent uses the entire dataset to compute gradients, providing stable updates but requiring significant computation
+
+Stochastic gradient descent updates parameters using a single sample, allowing faster updates but producing noisy optimization paths.
+
+Mini-batch gradient descent balances these approaches by using small subsets of data, providing both efficiency and stability.
+
+These methods form the foundation of optimization strategies used in machine learning and deep learning training workflows.
+
